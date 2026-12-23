@@ -28,3 +28,9 @@ updates:
     multi-ecosystem-group: "weekly-dependencies"
     cooldown:
       default-days: 7
+    ignore:
+      # Both packages stay on the minor versions of Grove's MLX stack, see Package.swift.
+      - dependency-name: "github.com/ml-explore/mlx-swift"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "github.com/ml-explore/mlx-swift-examples"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
