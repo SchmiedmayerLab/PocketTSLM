@@ -13,11 +13,9 @@ final class LaunchTests: XCTestCase {
     @MainActor
     func testLaunch() {
         let app = XCUIApplication()
-        // The app skips its setup in previews. The setup downloads a gated model, which this test does not need.
-        app.launchEnvironment["XCODE_RUNNING_FOR_PREVIEWS"] = "1"
+        app.launchArguments = ["--skip-model-setup"]
         app.launch()
 
         XCTAssert(app.navigationBars["PocketTSLM"].waitForExistence(timeout: 30))
-        XCTAssertFalse(app.staticTexts["Setup failed"].exists)
     }
 }

@@ -56,6 +56,8 @@ struct PocketTSLMView: View {
             guard !didSetup else { return }
             didSetup = true
             if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" { return }
+            // The UI tests launch the app without downloading the gated model.
+            if ProcessInfo.processInfo.arguments.contains("--skip-model-setup") { return }
             do {
                 try await interpreter.setup()
             } catch {
