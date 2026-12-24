@@ -7,11 +7,11 @@
 //
 
 import Foundation
+import Grove
 import MLX
 import MLXLMCommon
 import OSLog
 import PocketTSLM
-import Spezi
 
 @Observable
 class OpenTSLMInferenceService: DefaultInitializable, Module, EnvironmentAccessible {

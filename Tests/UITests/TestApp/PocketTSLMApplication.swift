@@ -15,7 +15,7 @@ struct PocketTSLMApplication: App {
     var body: some Scene {
         WindowGroup {
             PocketTSLMView()
-                .spezi(appDelegate)
+                .grove(appDelegate)
         }
     }
 }

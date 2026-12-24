@@ -10,9 +10,9 @@
 		E890B39C3FD4722BC63E9A2A /* Checkpoints in Resources */ = {isa = PBXBuildFile; fileRef = ADCD8811DD06FB3E51A084FD /* Checkpoints */; };
 		D21E0A9F15D7B9CD14B75BDD /* EvalData in Resources */ = {isa = PBXBuildFile; fileRef = 48FA15F983059402B27F5182 /* EvalData */; };
 		B3B746EE329C2EF90CAB7C8B /* PocketTSLM in Frameworks */ = {isa = PBXBuildFile; productRef = DF65CA532F33F98BD72E186F /* PocketTSLM */; };
-		A7C3E1F02F4A6B0000D1E001 /* Spezi in Frameworks */ = {isa = PBXBuildFile; productRef = A7C3E1F12F4A6B0000D1E001 /* Spezi */; };
-		4459F7C12D2DE2C500F0190D /* SpeziChat in Frameworks */ = {isa = PBXBuildFile; productRef = 4459F7C02D2DE2C500F0190D /* SpeziChat */; };
-		BB95E3232E36E9FD0054FA4C /* SpeziHealthKit in Frameworks */ = {isa = PBXBuildFile; productRef = BB95E3222E36E9FD0054FA4C /* SpeziHealthKit */; };
+		A7C3E1F02F4A6B0000D1E001 /* Grove in Frameworks */ = {isa = PBXBuildFile; productRef = A7C3E1F12F4A6B0000D1E001 /* Grove */; };
+		4459F7C12D2DE2C500F0190D /* GroveChat in Frameworks */ = {isa = PBXBuildFile; productRef = 4459F7C02D2DE2C500F0190D /* GroveChat */; };
+		BB95E3232E36E9FD0054FA4C /* GroveHealthKit in Frameworks */ = {isa = PBXBuildFile; productRef = BB95E3222E36E9FD0054FA4C /* GroveHealthKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -47,6 +47,11 @@
 			path = TestApp;
 			sourceTree = "<group>";
 		};
+		657F8C1C2DCAB0F500BE4C4E /* TestAppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TestAppUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,9 +60,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				B3B746EE329C2EF90CAB7C8B /* PocketTSLM in Frameworks */,
-				A7C3E1F02F4A6B0000D1E001 /* Spezi in Frameworks */,
-				4459F7C12D2DE2C500F0190D /* SpeziChat in Frameworks */,
-				BB95E3232E36E9FD0054FA4C /* SpeziHealthKit in Frameworks */,
+				A7C3E1F02F4A6B0000D1E001 /* Grove in Frameworks */,
+				4459F7C12D2DE2C500F0190D /* GroveChat in Frameworks */,
+				BB95E3232E36E9FD0054FA4C /* GroveHealthKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,6 +88,7 @@
 			children = (
 				657F8C262DCAB13500BE4C4E /* TestApp.xctestplan */,
 				440071C92CFD094500DC7C5A /* TestApp */,
+				657F8C1C2DCAB0F500BE4C4E /* TestAppUITests */,
 				ADCD8811DD06FB3E51A084FD /* Checkpoints */,
 				48FA15F983059402B27F5182 /* EvalData */,
 				440071FF2CFD20ED00DC7C5A /* Frameworks */,
@@ -128,9 +134,9 @@
 			name = TestApp;
 			packageProductDependencies = (
 				DF65CA532F33F98BD72E186F /* PocketTSLM */,
-				A7C3E1F12F4A6B0000D1E001 /* Spezi */,
-				4459F7C02D2DE2C500F0190D /* SpeziChat */,
-				BB95E3222E36E9FD0054FA4C /* SpeziHealthKit */,
+				A7C3E1F12F4A6B0000D1E001 /* Grove */,
+				4459F7C02D2DE2C500F0190D /* GroveChat */,
+				BB95E3222E36E9FD0054FA4C /* GroveHealthKit */,
 			);
 			productName = TestApp;
 			productReference = 440071A82CFD092300DC7C5A /* TestApp.app */;
@@ -168,6 +174,9 @@
 			);
 			dependencies = (
 				657F8C222DCAB0F500BE4C4E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				657F8C1C2DCAB0F500BE4C4E /* TestAppUITests */,
 			);
 			name = TestAppUITests;
 			packageProductDependencies = (
@@ -210,7 +219,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				1D9C31CAE6E7A4BE19128C89 /* XCLocalSwiftPackageReference "../.." */,
-				BBF6943D2E134DB3000C570C /* XCLocalSwiftPackageReference "Grove-0.1.7-patched" */,
+				BBF6943D2E134DB3000C570C /* XCRemoteSwiftPackageReference "Grove" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 440071A92CFD092300DC7C5A /* Products */;
@@ -613,10 +622,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		BBF6943D2E134DB3000C570C /* XCLocalSwiftPackageReference "Grove-0.1.7-patched" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../Grove-0.1.7-patched";
-		};
 		1D9C31CAE6E7A4BE19128C89 /* XCLocalSwiftPackageReference "../.." */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../..;
@@ -624,6 +629,14 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		BBF6943D2E134DB3000C570C /* XCRemoteSwiftPackageReference "Grove" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SchmiedmayerLab/Grove.git";
+			requirement = {
+				kind = exactVersion;
+				version = "0.3.0-beta.21";
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -632,20 +645,20 @@
 			package = 1D9C31CAE6E7A4BE19128C89 /* XCLocalSwiftPackageReference "../.." */;
 			productName = PocketTSLM;
 		};
-		A7C3E1F12F4A6B0000D1E001 /* Spezi */ = {
+		A7C3E1F12F4A6B0000D1E001 /* Grove */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = BBF6943D2E134DB3000C570C /* XCLocalSwiftPackageReference "Grove-0.1.7-patched" */;
-			productName = Spezi;
+			package = BBF6943D2E134DB3000C570C /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = Grove;
 		};
-		4459F7C02D2DE2C500F0190D /* SpeziChat */ = {
+		4459F7C02D2DE2C500F0190D /* GroveChat */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = BBF6943D2E134DB3000C570C /* XCLocalSwiftPackageReference "Grove-0.1.7-patched" */;
-			productName = SpeziChat;
+			package = BBF6943D2E134DB3000C570C /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveChat;
 		};
-		BB95E3222E36E9FD0054FA4C /* SpeziHealthKit */ = {
+		BB95E3222E36E9FD0054FA4C /* GroveHealthKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = BBF6943D2E134DB3000C570C /* XCLocalSwiftPackageReference "Grove-0.1.7-patched" */;
-			productName = SpeziHealthKit;
+			package = BBF6943D2E134DB3000C570C /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveHealthKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
