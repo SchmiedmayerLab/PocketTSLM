@@ -11,6 +11,7 @@ SPDX-License-Identifier: MIT
 # PocketTSLM
 
 [![Build and Test](https://github.com/SchmiedmayerLab/PocketTSLM/actions/workflows/ci.yml/badge.svg)](https://github.com/SchmiedmayerLab/PocketTSLM/actions/workflows/ci.yml)
+[![REUSE status](https://api.reuse.software/badge/github.com/SchmiedmayerLab/PocketTSLM)](https://api.reuse.software/info/github.com/SchmiedmayerLab/PocketTSLM)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 
 **PocketTSLM** runs a soft-prompt time-series language model (OpenTSLM-SP) fully on-device with MLX Swift: the encoder, the projector and the LLM all execute on an iPhone, so physiological time series (ECG, EEG) can be interpreted in natural language without sending health data off the device. This repository holds the PocketTSLM Swift package, a demo app with the paper's accuracy evaluations and benchmarks, a command-line eval runner for the Mac, and the Python↔Swift parity tests.
