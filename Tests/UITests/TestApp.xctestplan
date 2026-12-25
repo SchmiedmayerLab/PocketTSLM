@@ -25,13 +25,6 @@
     {
       "target" : {
         "containerPath" : "container:UITests.xcodeproj",
-        "identifier" : "657F8C0D2DCAB0DE00BE4C4E",
-        "name" : "TestAppTests"
-      }
-    },
-    {
-      "target" : {
-        "containerPath" : "container:UITests.xcodeproj",
         "identifier" : "657F8C1A2DCAB0F500BE4C4E",
         "name" : "TestAppUITests"
       }

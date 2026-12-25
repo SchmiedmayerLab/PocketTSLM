@@ -7,9 +7,9 @@
 //
 
 import Foundation
+import Grove
+import GroveHealthKit
 import HealthKit
-import Spezi
-import SpeziHealthKit
 
 /// One Apple Watch ECG recording, as read from HealthKit.
 ///

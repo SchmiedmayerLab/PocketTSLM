@@ -359,28 +359,6 @@
         }
       }
     },
-    "WELCOME_AREA3_DESCRIPTION" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PocketTSLM was built with the Spezi open-source digital health framework at Stanford University."
-          }
-        }
-      }
-    },
-    "WELCOME_AREA3_TITLE" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The Spezi Framework"
-          }
-        }
-      }
-    },
     "WELCOME_BUTTON" : {
       "extractionState" : "stale",
       "localizations" : {

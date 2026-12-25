@@ -7,14 +7,14 @@
 //
 
 import Foundation
+import Grove
+import GroveHealthKit
 import Hub
+import MLX
+import MLXLLM
+import MLXLMCommon
 import OSLog
 import PocketTSLM
-import Spezi
-import MLX
-import MLXLMCommon
-import MLXLLM
-import SpeziHealthKit
 
 @Observable
 class HealthDataInterpreter: DefaultInitializable, Module, EnvironmentAccessible {

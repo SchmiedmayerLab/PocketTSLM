@@ -11,6 +11,7 @@ SPDX-License-Identifier: MIT
 # PocketTSLM
 
 [![Build and Test](https://github.com/SchmiedmayerLab/PocketTSLM/actions/workflows/ci.yml/badge.svg)](https://github.com/SchmiedmayerLab/PocketTSLM/actions/workflows/ci.yml)
+[![REUSE status](https://api.reuse.software/badge/github.com/SchmiedmayerLab/PocketTSLM)](https://api.reuse.software/info/github.com/SchmiedmayerLab/PocketTSLM)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 
 **PocketTSLM** runs a soft-prompt time-series language model (OpenTSLM-SP) fully on-device with MLX Swift: the encoder, the projector and the LLM all execute on an iPhone, so physiological time series (ECG, EEG) can be interpreted in natural language without sending health data off the device. This repository holds the PocketTSLM Swift package, a demo app with the paper's accuracy evaluations and benchmarks, a command-line eval runner for the Mac, and the Python↔Swift parity tests.
@@ -31,11 +32,7 @@ The repository contains code only. Model weights and evaluation data are restore
 ## Requirements
 
 - macOS with Xcode 26 and an Apple-silicon iPhone, for the latency and memory numbers. MLX needs a real Metal GPU; in the simulator the app falls back to the CPU, which is only good for diagnostics.
-- For the demo app, a patched [Grove](https://github.com/SchmiedmayerLab/Grove) 0.1.7 next to this repository, at `../Grove-0.1.7-patched`. Grove 0.1.x's `Package.swift` fails to type-check in time on some Macs; the patch splits one `targets +=` statement into five and changes nothing else. Until a fixed Grove release exists:
-  ```
-  git clone --branch 0.1.7 https://github.com/SchmiedmayerLab/Grove.git ../Grove-0.1.7-patched
-  ```
-  then put a `]` and a new `targets += [` before each of the four last targets in the `#if canImport(Darwin)` block of its `Package.swift`.
+- For the demo app, Xcode 26.4 or newer. Xcode resolves [Grove](https://github.com/SchmiedmayerLab/Grove) 0.3.0-beta.21 from GitHub.
 - Access to [`meta-llama/Llama-3.2-1B`](https://huggingface.co/meta-llama/Llama-3.2-1B), which is gated. The app downloads it on first launch, at the revision the checkpoints pin.
 
 ## Using the package

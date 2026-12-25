@@ -6,10 +6,10 @@
 // SPDX-License-Identifier: MIT
 //
 
-import SpeziChat
-import SpeziHealthKit
-import SwiftUI
+import GroveChat
+import GroveHealthKit
 import OSLog
+import SwiftUI
 
 /// Chat-style front end for PocketTSLM. On launch it loads the base model through MLX; once
 /// ready, the task sheet offers the sample runs and, under *Evaluations and benchmarks*, the
@@ -56,6 +56,8 @@ struct PocketTSLMView: View {
             guard !didSetup else { return }
             didSetup = true
             if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" { return }
+            // The UI tests launch the app without downloading the gated model.
+            if ProcessInfo.processInfo.arguments.contains("--skip-model-setup") { return }
             do {
                 try await interpreter.setup()
             } catch {
@@ -70,7 +72,7 @@ struct PocketTSLMView: View {
             if chat.isEmpty {
                 emptyState
             } else {
-                MessagesView(chat, hideMessages: .custom(hiddenMessageTypes: []))
+                MessagesView(chat, messagesVisibility: .init(hiddenMessages: .none))
             }
         }
         // Keep the last message clear of the collapsed action sheet.
@@ -191,8 +193,8 @@ struct PocketTSLMView: View {
         Task {
             let turn = await operation()
             await MainActor.run {
-                chat.append(ChatEntity(role: .user, content: turn.prompt))
-                chat.append(ChatEntity(role: .assistant, content: turn.response))
+                chat.append(ChatEntity(role: .user, text: turn.prompt))
+                chat.append(ChatEntity(role: .assistant(.response), text: turn.response))
                 isRunning = false
             }
         }

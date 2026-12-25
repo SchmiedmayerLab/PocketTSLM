@@ -6,13 +6,13 @@
 // SPDX-License-Identifier: MIT
 //
 
+import Grove
+import GroveHealthKit
 import HealthKit
-import Spezi
-import SpeziHealthKit
 import SwiftUI
 
 
-class PocketTSLMAppDelegate: SpeziAppDelegate {
+class PocketTSLMAppDelegate: GroveAppDelegate {
     override var configuration: Configuration {
         Configuration(standard: HealthyStandard()) {
             HealthDataInterpreter()
@@ -28,12 +28,17 @@ class PocketTSLMAppDelegate: SpeziAppDelegate {
 
 actor HealthyStandard: Standard, HealthKitConstraint {
     func handleNewSamples<Sample>(
-        _ addedSamples: some Collection<Sample>,
+        _ addedSamples: some Collection<Sample> & Sendable,
         ofType sampleType: SampleType<Sample>
-    ) async { }
+    ) async throws -> HealthKitAnchorCommitAction? {
+        nil
+    }
 
     func handleDeletedObjects<Sample>(
-        _ deletedObjects: some Collection<HKDeletedObject>,
-        ofType sampleType: SampleType<Sample>
-    ) async { }
+        _ deletedObjects: some Collection<HKDeletedObject> & Sendable,
+        ofType sampleType: SampleType<Sample>,
+        deletedAfter: Date?
+    ) async throws -> HealthKitAnchorCommitAction? {
+        nil
+    }
 }
